@@ -258,6 +258,14 @@ switch:
     parent_id: hobby_unit
     type: dusche
     name: "Karavan svetlo koupelna"
+  # Světlo koupelny je podle půdorysu buď LIGHT_DUSCHE (495 UL – výše), nebo
+  # LIGHT_WASCH (např. Hobby Ontour 2025, WC v 460 UFE). Když se ti v logu mění
+  # LIGHT_WASCH a ne LIGHT_DUSCHE, odkomentuj tohle a blok `dusche` výše smaž
+  # (nebo jeden z nich přejmenuj – dvě entity se stejným jménem ESPHome odmítne):
+  # - platform: fendt_caravan
+  #   parent_id: hobby_unit
+  #   type: wasch
+  #   name: "Karavan svetlo koupelna"
 
 button:
   # Restart ESP na dálku — vynutí čerstvý BLE stack, když se spojení

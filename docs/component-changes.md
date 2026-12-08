@@ -28,7 +28,8 @@ Nové nativní `switch` typy (`switch/__init__.py` + `SUB_SWITCH` v device senso
 a togglují přes `cmd-tgl:KEY`.
 
 Plus `wasch`, `kueche2`, `zusatzl`, `zusatzr` — v našem 495 UL neosazené vývody, ale
-jiný půdorys je používá (v 460 UFE je `LIGHT_WASCH` kandidát na světlo WC, viz issue #1).
+jiný půdorys je používá (v 460 UFE je `LIGHT_WASCH` světlo WC – potvrzeno, viz issue #1; v Ontour 2025
+koupelna – hlášeno, viz issue #3).
 A pro klíč, který katalog nezná, **stačí `key_name` v YAML** — `FendtSwitch::setup()`
 si proměnnou v takovém případě založí sám (`decode_bool` + `cmd-tgl`), takže nový
 model karavanu už nevyžaduje zásah do C++:

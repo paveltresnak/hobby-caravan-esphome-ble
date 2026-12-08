@@ -71,6 +71,9 @@ Installieren → Starten*. Öffne die ESPHome-Weboberfläche (Dashboard).
 - Hardware, BLE-Verbindung, ESP-Platzierung → [`hardware.md`](hardware.md).
 - Entitäten, Genauigkeit, Dashboard → [`home-assistant.md`](home-assistant.md).
 - Was jede BLE-Nachricht bedeutet → [`ble-protocol.md`](ble-protocol.md) + [`protocol-keys-full.md`](protocol-keys-full.md).
+- **Eine Licht-Entität reagiert nicht, im Log ändert sich aber ein anderer Schlüssel** (z. B. `LIGHT_WASCH`
+  statt `LIGHT_DUSCHE`) → bei deinem Grundriss hängt das Licht an einem anderen Ausgang. Ändere den
+  `type:` des Schalters (Bad: `dusche` → `wasch`) oder nutze `key_name: <SCHLÜSSEL>`.
 - Farbige Zeilen im Log, Log leiser stellen → [`home-assistant.md`](home-assistant.md#logování--jak-moc-je-log-esp-upovídaný) (auf Tschechisch).
   Kurz: Ein Fehler ist nur `[E]`, eine Warnung `[W]`. Zeilen mit `[C]` sind die
   Konfigurationsübersicht, die ESPHome jedes Mal ausgibt, wenn sich ein Log-Fenster

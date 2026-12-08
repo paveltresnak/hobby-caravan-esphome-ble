@@ -72,6 +72,9 @@ ESPHome → Instalovat → Spustit*. Otevři webové rozhraní ESPHome (dashboar
 - Hardware, BLE spojení, umístění ESP → [`hardware.md`](hardware.md).
 - Entity, přesnost, dashboard → [`home-assistant.md`](home-assistant.md).
 - Co která BLE zpráva znamená → [`ble-protocol.md`](ble-protocol.md) + [`protocol-keys-full.md`](protocol-keys-full.md).
+- **Entita světla nereaguje, ale v logu se mění jiný klíč** (např. `LIGHT_WASCH` místo `LIGHT_DUSCHE`)
+  → tvůj půdorys má světlo na jiném výstupu. Změň `type:` u switche (koupelna: `dusche` → `wasch`),
+  nebo použij `key_name: <KLÍČ>`.
 - Barevné řádky v logu, jak log ztišit → [`home-assistant.md`](home-assistant.md#logování--jak-moc-je-log-esp-upovídaný).
   Ve zkratce: chyba je jen `[E]`, varování `[W]`; `[C]` je přehled konfigurace po připojení
   prohlížeče logu. Ztišení komponenty:

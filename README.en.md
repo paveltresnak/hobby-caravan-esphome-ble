@@ -50,7 +50,8 @@ mobile app and added **control (WRITE) commands**.
 > ² The true BLE link state (`binary_sensor`), **not** `power` — that one is the 230 V mains.
 > Out of range the measured sensors go *Unavailable* instead of showing a stale last value.
 > ³ A key that is a dead relay in one caravan is a real light in another (`LIGHT_WASCH` is the
-> toilet light in a Hobby 460 UFE), and other models report keys a 495 UL does not have at all
+> toilet light in a Hobby 460 UFE and, as reported by a user, the bathroom light in a Hobby
+> Ontour 2025 – use `type: wasch` instead of `dusche` there), and other models report keys a 495 UL does not have at all
 > (`LIGHT_DECKE`, `LIGHT_THERME` in a 540 KMFE). Just add `key_name: <KEY>` under `switch:` —
 > no C++ change needed. List: [`docs/protocol-keys-full.md`](docs/protocol-keys-full.md).
 

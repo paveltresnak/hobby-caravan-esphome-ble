@@ -53,8 +53,9 @@ auf der ESPHome-Komponente [`fendt_caravan`](https://github.com/esphome/esphome/
 > ² Der echte BLE-Verbindungsstatus (`binary_sensor`), **nicht** `Stromversorgung` — das ist
 > das 230-V-Netz. Außer Reichweite werden die Messwerte *Unavailable* statt veralteter Werte.
 > ³ Was im einen Wohnwagen ein unbelegter Ausgang ist, ist im anderen ein echtes Licht
-> (`LIGHT_WASCH` = WC-Licht im Hobby 460 UFE), und andere Modelle melden sogar Schlüssel, die
-> der 495 UL gar nicht kennt (`LIGHT_DECKE`, `LIGHT_THERME` im 540 KMFE). Es genügt
+> (`LIGHT_WASCH` = WC-Licht im Hobby 460 UFE und laut Nutzerbericht das Badlicht im Hobby
+> Ontour 2025 – dann `type: wasch` statt `dusche`), und andere Modelle melden sogar
+> Schlüssel, die der 495 UL gar nicht kennt (`LIGHT_DECKE`, `LIGHT_THERME` im 540 KMFE). Es genügt
 > `key_name: <SCHLÜSSEL>` unter `switch:` — kein C++-Eingriff nötig. Liste:
 > [`docs/protocol-keys-full.md`](docs/protocol-keys-full.md).
 

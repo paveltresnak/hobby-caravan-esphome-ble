@@ -17,7 +17,7 @@ Po nahrání firmwaru se ESP32-C3 objeví v HA jako **ESPHome** integrace
 ### Ovládání
 | Entita | Příkaz BLE |
 |--------|-----------|
-| `switch.…_svetlo_kuchyn` / `_svetlo_koupelna` / `_svetlo_venku` / `_ambient_1..3` | `cmd-tgl:LIGHT_*` |
+| `switch.…_svetlo_kuchyn` / `_svetlo_koupelna` / `_svetlo_venku` / `_ambient_1..3` | `cmd-tgl:LIGHT_*` — ⚠️ koupelna je ve vzorovém yamlu `type: dusche` (`LIGHT_DUSCHE`, 495 UL); v jiných půdorysech (např. Ontour 2025) je koupelna `LIGHT_WASCH` → `type: wasch` (stav potvrzen v logu, ovládání zatím neověřeno; [issue #3](https://github.com/paveltresnak/hobby-caravan-esphome-ble/issues/3)) |
 | další spínaná světla podle půdorysu — typy `wasch`, `kueche2`, `zusatzl`, `zusatzr`, `decke` (stropní světlo 540 KMFE, od 1.5.0), nebo **vlastní `key_name`** | `cmd-tgl:<KLÍČ>` (proměnná se pro neznámý klíč založí sama) |
 | `light.…_svetlo_obyvak` / `_ambient_zadni_okno` / `_postel_vpravo` / `_postel_vlevo` (s jasem) | `net-LIGHT_DIM2/3/0/1-N` |
 | `switch.…_hlavni_vypinac` / `_svetla_vse` | centrální (`HS_KEY*`) |

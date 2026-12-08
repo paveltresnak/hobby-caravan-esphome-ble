@@ -51,7 +51,8 @@ aplikací HobbyConnect a o **ovládací (WRITE) příkazy**.
 > ² Skutečný stav BLE spojení (`binary_sensor`), **ne** `napájení` — to je 230V síť. Mimo dosah
 > přejdou měřené senzory na *Unavailable* místo zastaralé poslední hodnoty.
 > ³ Co je v jednom karavanu neosazený vývod, je v jiném reálné světlo (`LIGHT_WASCH` = WC
-> v Hobby 460 UFE) a jiné modely hlásí i klíče, které 495 UL vůbec nezná (`LIGHT_DECKE`,
+> v Hobby 460 UFE a podle hlášení uživatele koupelna v Hobby Ontour 2025 – pak `type: wasch`
+> místo `dusche`) a jiné modely hlásí i klíče, které 495 UL vůbec nezná (`LIGHT_DECKE`,
 > `LIGHT_THERME` v 540 KMFE). Stačí ve `switch:` uvést `key_name: <KLÍČ>` — zásah do C++
 > potřeba není. Seznam: [`docs/protocol-keys-full.md`](docs/protocol-keys-full.md).
 

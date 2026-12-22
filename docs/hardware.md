@@ -52,6 +52,18 @@ Co v tomto konkrétním kuse reálně je a jak to mapuje na entity:
 > ESP32-C3 drží **jediné** BLE spojení na panel. Pokud je připojená i mobilní appka,
 > může si „přebírat" spojení — pro mapování/provoz měj appku odpojenou.
 
+### Alternativa bez BLE: sériový kabel přímo do LSG
+
+Uživatel stainlessdk obešel box HobbyConnect (verze s Raspberry Pi, která mu zamrzala):
+kabel z LSG zapojil do ESP32-S3 přes převodník USB–RS232 (115200 Bd) a karavan ovládá z Home
+Assistantu přes MQTT. Popis zapojení, YAML i `hobby_cibus.h` jsou v
+[issue #5](https://github.com/paveltresnak/hobby-caravan-esphome-ble/issues/5).
+
+- Nástěnný panel funguje dál, **oficiální aplikace HobbyConnect ne** (box ztratí spojení s LSG).
+- Není to součást téhle komponenty a sami jsme to **nezkoušeli**. Než kód použiješ, přečti si
+  v issue i připomínky k němu: `!tgl` je přepínač, takže se špatným stavem nebo číslem
+  proměnné přepne něco jiného.
+
 ## Umístění
 ESP umísti tak, aby mělo signál na panel (uvnitř karavanu, do pár metrů) i na Wi-Fi AP.
 RSSI je vidět v ESPHome logu / jako diagnostické čidlo.

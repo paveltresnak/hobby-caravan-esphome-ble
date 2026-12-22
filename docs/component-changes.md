@@ -163,6 +163,19 @@ i teplotu — vše panel potvrdil kromě módu Auto: na `net-AC_DOM_FJ_MODE-Auto
 odpoví `MODE:Fan`. Auto proto z `traits()` vypadlo (HA ho nenabízí a `ClimateCall` ho
 odmítne); čtení `MODE:Auto` zůstává.
 
+## 13. Příkazy do 20 B vcelku a čtení Trumy (1.5.3)
+
+**Dělení příkazů:** panel `V011700` (issue #4) ignoroval `cmd-tgl:LIGHT_AUSSEN` rozdělené na
+`cmd-tgl:LIGHT_AUSS@` + `EN`, vcelku ho provedl. `split_command_chunks` proto posílá
+příkaz do 20 B (`MAX_SINGLE_WRITE`, jeden zápis při výchozím MTU 23) jedním zápisem.
+Delší příkazy se dělí po 17 B jako dřív, takže se handshake `net-BT_ID-…`,
+`cmd-tgl:FRIDGE_ON_OFF`, `cmd-tgl:FLOOR_HEATER_ON` ani klima nemění — a na `V011700` je panel
+nejspíš ignoruje dál. Kryjí to 2 nové [host testy](../tests/host/) (celkem 63).
+🧪 Na 495 UL a 540 KMFE zápis 18–20 B vcelku zatím neověřen.
+
+**Truma `TH_*`** (issue #3): entity jen pro čtení, typy viz
+[`home-assistant.md`](home-assistant.md). `TH_ERROR` se kvůli tomu dekóduje jako `float`.
+
 ## Zjištěné WRITE formáty (viz [`ble-protocol.md`](ble-protocol.md))
 - on/off (bool): **`cmd-tgl:KEY`** (toggle), `cmd-set:KEY=1` NEfunguje
 - stmívače (0–15): **`net-KEY-N`** (univerzální), `cmd-set` jen na DIM2

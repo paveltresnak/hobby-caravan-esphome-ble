@@ -154,6 +154,31 @@ CONFIG_SCHEMA = cv.typed_schema(
             state_class=STATE_CLASS_MEASUREMENT,
             key_name_="FRIDGE_SOURCE",
         ),
+        # Truma heating (read-only); what TH_MM means is not known yet
+        "truma_air_target": _sensor_schema(
+            FendtSensor,
+            unit_of_measurement=UNIT_CELSIUS,
+            accuracy_decimals=0,
+            device_class=DEVICE_CLASS_TEMPERATURE,
+            key_name_="TH_A_T",
+        ),
+        "truma_water_target": _sensor_schema(
+            FendtSensor,
+            unit_of_measurement=UNIT_CELSIUS,
+            accuracy_decimals=0,
+            device_class=DEVICE_CLASS_TEMPERATURE,
+            key_name_="TH_W_T",
+        ),
+        "truma_mm": _sensor_schema(
+            FendtSensor,
+            accuracy_decimals=0,
+            key_name_="TH_MM",
+        ),
+        "truma_error": _sensor_schema(
+            FendtSensor,
+            accuracy_decimals=0,
+            key_name_="TH_ERROR",
+        ),
     }
 )
 

@@ -124,6 +124,22 @@ Kdyby panel někdy Auto sám nahlásil (nastavený jinak než přes BLE), karta 
 Rychlost `Max` (zná ji sériová strana sběrnice, přes BLE ji zatím nikdo
 neviděl) se zobrazí jako prázdná + varování v logu.
 
+### Topení Truma (od 1.5.3, jen čtení)
+
+Pro karavany s Trumou na sběrnici (hlášeno z Hobby Ontour 2025; 495 UL má topení
+manuální). V [`hobby-caravan.yaml`](../esphome/hobby-caravan.yaml) jsou bloky zakomentované.
+
+| Platforma | `type:` | Klíč panelu | Hodnota |
+|---|---|---|---|
+| `sensor` | `truma_air_target` | `TH_A_T` | cílová teplota topení, °C (při vypnutém topení panel hlásí `0`) |
+| `sensor` | `truma_water_target` | `TH_W_T` | cílová teplota vody, °C |
+| `sensor` | `truma_error` | `TH_ERROR` | kód chyby, viděno jen `0` |
+| `sensor` | `truma_mm` | `TH_MM` | význam neznáme, viděno `1` |
+| `text_sensor` | `truma_air` | `TH_A_EN` | `On` / `Off` |
+| `text_sensor` | `truma_water` | `TH_W_EN` | `On` / `Off` |
+
+Ovládání chybí záměrně: formát příkazů nikdo neověřil.
+
 ## Logování — jak moc je log ESP upovídaný
 
 Komponenta žádné vlastní nastavení nemá, řídí to standardní blok

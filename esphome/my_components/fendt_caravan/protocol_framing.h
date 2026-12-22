@@ -3,8 +3,8 @@
 // this is the only part of the component that can be exercised on a host compiler
 // (see tests/host/ in the project repository).
 //
-// Outgoing: the panel accepts at most 17 bytes per write; longer commands are split into
-// chunks, every chunk but the last one terminated with '@'.
+// Outgoing: a command that fits into one BLE write (20 bytes) is sent whole; a longer one is
+// split into chunks of 17 bytes, every chunk but the last one terminated with '@'.
 // Incoming: notifications arrive with the same chunking, so a message is complete only
 // once a frame without a trailing '@' has been received.
 #include <cstdint>
@@ -17,9 +17,16 @@
 namespace esphome::fendt_caravan {
 
 static const uint8_t MAX_COMMAND_CHUNK = 17;
+// Payload of one write at the default ATT MTU of 23. Some panels (seen on V011700) ignore a
+// toggle that arrives split, and "cmd-tgl:LIGHT_AUSSEN" is exactly this long.
+static const uint8_t MAX_SINGLE_WRITE = 20;
 
 inline std::vector<std::string> split_command_chunks(const std::string &cmd) {
   std::vector<std::string> chunks;
+  if (!cmd.empty() && cmd.size() <= MAX_SINGLE_WRITE) {
+    chunks.push_back(cmd);
+    return chunks;
+  }
   for (size_t start = 0; start < cmd.size(); start += MAX_COMMAND_CHUNK) {
     std::string chunk = cmd.substr(start, MAX_COMMAND_CHUNK);
     if (start + MAX_COMMAND_CHUNK < cmd.size())

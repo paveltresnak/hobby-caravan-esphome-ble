@@ -6,7 +6,7 @@ esphome:
   # verze tohohle projektu (ne verze ESPHome) - v HA v info o zarizeni
   project:
     name: paveltresnak.hobby-caravan
-    version: "1.5.2"
+    version: "1.5.3"
 
 esp32:
   variant: esp32c3
@@ -166,6 +166,24 @@ sensor:
     type: fridge_source
     id: fridge_source_state
     internal: true
+  # Topení Truma (od 1.5.3, jen čtení) - v 495 UL není, proto zakomentované.
+  # Odkomentuj, když panel v logu hlásí TH_AVAILABLE:1 a topení je na sběrnici:
+  # - platform: fendt_caravan
+  #   parent_id: hobby_unit
+  #   type: truma_air_target      # TH_A_T, cílová teplota topení
+  #   name: "Karavan Truma topeni cil"
+  # - platform: fendt_caravan
+  #   parent_id: hobby_unit
+  #   type: truma_water_target    # TH_W_T, cílová teplota vody
+  #   name: "Karavan Truma voda cil"
+  # - platform: fendt_caravan
+  #   parent_id: hobby_unit
+  #   type: truma_error           # TH_ERROR
+  #   name: "Karavan Truma chyba"
+  # - platform: fendt_caravan
+  #   parent_id: hobby_unit
+  #   type: truma_mm              # TH_MM, význam zatím neznáme
+  #   name: "Karavan Truma MM"
 
 # Auto-refresh (experiment 2026-07-01): periodicky re-request vsech promennych z jednotky
 # -> overuji, zda WATER_LEVEL (a dalsi) prijdou cerstve bez fyzickeho sahnuti na panel
@@ -290,6 +308,15 @@ text_sensor:
     parent_id: hobby_unit
     type: software_version
     name: "Karavan SW verze"
+  # Topení Truma (viz senzory výše), hodnoty On / Off:
+  # - platform: fendt_caravan
+  #   parent_id: hobby_unit
+  #   type: truma_air             # TH_A_EN
+  #   name: "Karavan Truma topeni"
+  # - platform: fendt_caravan
+  #   parent_id: hobby_unit
+  #   type: truma_water           # TH_W_EN
+  #   name: "Karavan Truma voda"
 
   # Komunikace s panelem: kazdy odeslany prikaz a kazda zprava z panelu jako jeden
   # stav ("#12 → cmd-tgl:LIGHT_KUECHE", "#13 ← LIGHT_KUECHE:1"). Historie entity v HA

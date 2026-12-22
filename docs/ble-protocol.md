@@ -21,6 +21,9 @@ Pozn.: konkrétní výrobní číslo panelu / LED driveru ani typ BLE čipu neuv
 Textové dvojice **`KLÍČ: hodnota`** (např. `TEMP_OUT: 25,5^C`). Desetinná čárka je
 **čárka**, jednotky bývají přilepené (`13,9V`, `0,0A`, `100%`, `77,5h`, `25,5^C`).
 Delší zprávy jsou **chunkované po 17 bajtech** s koncovým `@` (most je skládá zpět).
+Příkaz do **20 bajtů** (jeden BLE zápis) posílá komponenta od 1.5.3 vcelku: panel
+`V011700` rozdělený `cmd-tgl:` ignoruje
+([issue #4](https://github.com/paveltresnak/hobby-caravan-esphome-ble/issues/4)).
 
 ## 🗺️ Mapa klíčů (čtení)
 
@@ -61,6 +64,13 @@ Delší zprávy jsou **chunkované po 17 bajtech** s koncovým `@` (most je skl�
 > `LIGHT_DIM3` „ambient zadní okno" = okno **vzadu v obýváku**. Postelová světla (`DIM0`/`DIM1`) jsou v přední ložnici.
 
 > ⚠️ **Firmware-version gotcha:** `LIGHT_DIMx` (remote stmívání) jsou přes BLE vystavené jen ve **starší SW `V011100`**; novější `V012000` je NEvystavuje (stmívání jen lokálně na panelu) — viz [hobby-caravan-pi#1](https://github.com/AndreasKirsten79/hobby-caravan-pi/issues/1).
+>
+> 🚫 **`net-LIGHT_DIMx-N` neposílej na panel, který `LIGHT_DIMx` nehlásí.** Na `V011700`
+> (box HobbyConnect s Raspberry Pi, MAC `B8:27:EB…`) po něm box do ~7 s shodil spojení
+> a data poslal až po vypnutí a zapnutí boxu a novém spárování
+> ([issue #4](https://github.com/paveltresnak/hobby-caravan-esphome-ble/issues/4)).
+> Když v logu žádné `LIGHT_DIMx` není, smaž z yamlu bloky `light:` a použij `switch`.
+>
 > Pozn.: některá světla mohou být **mimo BLE sběrnici** (vlastní vypínač → žádný notify) a nelze je ovládat.
 
 ### 🧊 Lednice — ✅ ovládání OVĚŘENO (Dometic 10, 2026-06-19)

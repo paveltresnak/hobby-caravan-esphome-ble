@@ -26,6 +26,8 @@ class ControlUnitDeviceSensor : public CaravanDeviceComponent, public sensor::Se
   SUB_SENSOR(temp_out);
   SUB_TEXT_SENSOR(power_status);
   SUB_TEXT_SENSOR(software_version);
+  SUB_TEXT_SENSOR(truma_air);
+  SUB_TEXT_SENSOR(truma_water);
   SUB_SWITCH(all_lights);
   SUB_SWITCH(floor_heater);
   SUB_SWITCH(kueche);
@@ -50,6 +52,10 @@ class ControlUnitDeviceSensor : public CaravanDeviceComponent, public sensor::Se
   SUB_SENSOR(water_level);
   SUB_SENSOR(fridge_temp);
   SUB_SENSOR(fridge_source);
+  SUB_SENSOR(truma_air_target);
+  SUB_SENSOR(truma_water_target);
+  SUB_SENSOR(truma_mm);
+  SUB_SENSOR(truma_error);
 
  protected:
   void on_data_decoded(IVariable *variable) override;

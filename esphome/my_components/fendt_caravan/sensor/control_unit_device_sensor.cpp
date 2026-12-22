@@ -69,8 +69,20 @@ void ControlUnitDeviceSensor::setup() {
   auto *hs_key_state = new Variable<int>("HS_KEY_STATE", DeviceDecoders::decode_int);
   this->add_variable(hs_key_state);
 
-  auto *th_error = new Variable<int>("TH_ERROR", DeviceDecoders::decode_int);
+  // Truma heating, read-only. The sensor platform works with Variable<float>, the text one
+  // with Variable<std::string>, so the types here have to match the entities.
+  auto *th_error = new Variable<float>("TH_ERROR", DeviceDecoders::decode_number);
   this->add_variable(th_error);
+  auto *th_mm = new Variable<float>("TH_MM", DeviceDecoders::decode_number);
+  this->add_variable(th_mm);
+  auto *th_air_target = new Variable<float>("TH_A_T", DeviceDecoders::decode_temperature);
+  this->add_variable(th_air_target);
+  auto *th_water_target = new Variable<float>("TH_W_T", DeviceDecoders::decode_temperature);
+  this->add_variable(th_water_target);
+  auto *th_air = new Variable<std::string>("TH_A_EN", DeviceDecoders::decode_str);
+  this->add_variable(th_air);
+  auto *th_water = new Variable<std::string>("TH_W_EN", DeviceDecoders::decode_str);
+  this->add_variable(th_water);
 
   auto *trade_show = new Variable<int>("TRADE_SHOW", DeviceDecoders::decode_int);
   this->add_variable(trade_show);
@@ -172,8 +184,9 @@ void ControlUnitDeviceSensor::setup() {
   ref("AC_TRUMA_TEMP"); ref("AC_TRUMA_MODE"); ref("AC_TRUMA_FAN_LEVEL");
   ref("AC_TRUMA_LIGHT_ON_OFF"); ref("AC_TRUMA_LIGHT_DIMMER"); ref("AC_TRUMA_MM");
   // --- Termostat topeni Truma/Alde (TH_*/TT_) [--] NEMAME (manualni topeni) ---
+  // (TH_A_EN/W_EN/A_T/W_T/MM/ERROR maji vlastni entity vyse)
   ref("TH_AVAILABLE"); ref("TT_AVAILABLE"); ref("TH_TYPE");
-  ref("TH_A_EN"); ref("TH_W_EN"); ref("TH_A_T"); ref("TH_W_T"); ref("TH_ES"); ref("TH_MM");
+  ref("TH_ES");
   // --- Satelit (SAT_*) [--] NEMAME ---
   ref("SAT_AVAILABLE"); ref("SAT_TYPE"); ref("SAT_STATUS"); ref("SAT_ADVANCED_STATUS");
   ref("SAT_COMMAND"); ref("SAT_LAT"); ref("SAT_LON"); ref("SAT_ORBITAL_POSTION");

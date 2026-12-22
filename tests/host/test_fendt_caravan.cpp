@@ -71,6 +71,23 @@ static void command_of_exactly_17_bytes_is_not_chunked() {
   CHECK_STR(chunks[0], "cmd-tgl:LIGHT_AMB");
 }
 
+// Panel V011700 ignores a split toggle, so whatever fits into one BLE write goes whole.
+static void command_of_18_to_20_bytes_is_sent_whole() {
+  for (const std::string cmd : {"cmd-tgl:LIGHT_WAND", "cmd-tgl:LIGHT_DECKE", "cmd-tgl:LIGHT_AUSSEN"}) {
+    auto chunks = split_command_chunks(cmd);
+    CHECK(chunks.size() == 1);
+    CHECK_STR(chunks[0], cmd);
+  }
+}
+
+// One byte over the limit falls back to the 17 byte chunks, never to a 21 byte write.
+static void command_of_21_bytes_is_split_by_17() {
+  auto chunks = split_command_chunks("cmd-tgl:FRIDGE_ON_OFF");
+  CHECK(chunks.size() == 2);
+  CHECK_STR(chunks[0], "cmd-tgl:FRIDGE_ON@");
+  CHECK_STR(chunks[1], "_OFF");
+}
+
 static void command_of_two_chunks_is_split() {
   auto chunks = split_command_chunks("net-BT_ID-0123456789ABCDEF");  // 26 bytes
   CHECK(chunks.size() == 2);
@@ -350,12 +367,12 @@ static void identical_commands_are_both_sent() {
   send_next(link);
   send_next(link);
   send_next(link);
-  link.queue("cmd-tgl:LIGHT_KUECHE");  // 20 bytes, two writes
-  link.queue("cmd-tgl:LIGHT_KUECHE");
-  CHECK_STR(send_next(link), "cmd-tgl:LIGHT_KUE@");
-  CHECK_STR(send_next(link), "CHE");
-  CHECK_STR(send_next(link), "cmd-tgl:LIGHT_KUE@");
-  CHECK_STR(send_next(link), "CHE");
+  link.queue("cmd-tgl:FLOOR_HEATER_ON");  // 23 bytes, two writes
+  link.queue("cmd-tgl:FLOOR_HEATER_ON");
+  CHECK_STR(send_next(link), "cmd-tgl:FLOOR_HEA@");
+  CHECK_STR(send_next(link), "TER_ON");
+  CHECK_STR(send_next(link), "cmd-tgl:FLOOR_HEA@");
+  CHECK_STR(send_next(link), "TER_ON");
   CHECK_STR(send_next(link), "<nothing>");
 }
 
@@ -624,6 +641,8 @@ struct TestCase {
 static const TestCase TESTS[] = {
     {"command_short_is_not_chunked", command_short_is_not_chunked},
     {"command_of_exactly_17_bytes_is_not_chunked", command_of_exactly_17_bytes_is_not_chunked},
+    {"command_of_18_to_20_bytes_is_sent_whole", command_of_18_to_20_bytes_is_sent_whole},
+    {"command_of_21_bytes_is_split_by_17", command_of_21_bytes_is_split_by_17},
     {"command_of_two_chunks_is_split", command_of_two_chunks_is_split},
     {"command_of_three_chunks_advances_offset", command_of_three_chunks_advances_offset},
     {"command_longer_than_127_bytes_is_still_chunked", command_longer_than_127_bytes_is_still_chunked},

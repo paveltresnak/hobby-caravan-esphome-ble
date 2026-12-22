@@ -99,6 +99,10 @@ fyzickém přepnutí vypínače). Komponenta je umí bez zásahu do C++ přes `k
 
 - **Termostat (Truma — jen u vozů s ní)** `TH_AVAILABLE`, `TT_AVAILABLE`, `TH_TYPE`,
   `TH_A_EN` (vzduch), `TH_W_EN` (voda), `TH_A_T` (cílová), `TH_W_T`, `TH_ES`, `TH_MM`.
+  Hobby Ontour 2025 (`V011509`, [issue #3](https://github.com/paveltresnak/hobby-caravan-esphome-ble/issues/3))
+  hlásí `TH_TYPE` `3`, `TH_A_EN` `On`/`Off`, `TH_A_T` `10^C` (vypnuté `0^C`), `TH_MM` `1`,
+  `TH_ERROR` `0`. Od 1.5.3 na to jsou entity jen pro čtení, viz
+  [`home-assistant.md`](home-assistant.md); zápis neověřen.
 - **Hořák/ohřev** `HEATER_AVAILABLE` `0`, `HEATER_ONOFF` `0`, `HEATER_TEMP` `5.0^C`,
   `HEATER_WATER` `Off`, `HEATER_WATER_TEMP` `50^C`, `HEATER_EL` `Off`, `HEATER_GAS` `On`.
 - **Bojler / podlahovka** `THERME_CONFIG` `1`, `THERME_ON` `0`,

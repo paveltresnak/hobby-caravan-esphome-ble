@@ -48,6 +48,9 @@ CONFIG_SCHEMA = cv.typed_schema(
         "software_version": _text_schema(
             icon="mdi:application-braces-outline", key_name="SOFTWARE_VERSION"
         ),
+        # Truma heating, "On" / "Off" as the panel reports it
+        "truma_air": _text_schema(icon="mdi:radiator", key_name="TH_A_EN"),
+        "truma_water": _text_schema(icon="mdi:water-boiler", key_name="TH_W_EN"),
         # Every command sent to the panel and every message it sends back, one state per
         # line ("#12 -> cmd-tgl:LIGHT_KUECHE", "#13 <- LIGHT_KUECHE:1"). Meant for testing
         # commands from a phone: the history of the entity reads like the debug log.
